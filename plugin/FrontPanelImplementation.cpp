@@ -269,7 +269,7 @@ namespace WPEFramework
                 if (svcName.empty()) continue;
 
                 JsonObject info;
-                info["range"]     = std::string("int");
+                info["range"]     = "int";
                 info["min"]       = JsonValue(ind.minBrightness);
                 info["max"]       = JsonValue(ind.maxBrightness);
                 int step = (ind.levels > 0 && ind.maxBrightness > ind.minBrightness)
