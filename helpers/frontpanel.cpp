@@ -259,30 +259,6 @@ namespace WPEFramework
                 globalLedBrightness = static_cast<int>(bright);
             LOGINFO("Power light brightness, %d, power status %d", globalLedBrightness, powerStatus);
 
-            profileType = searchRdkProfile();
-            if (TV != profileType)
-            {
-                for (uint8_t i = 0;
-                     i < static_cast<uint8_t>(Exchange::IDeviceSettingsFPD::DS_FPD_INDICATOR_MAX);
-                     ++i)
-                {
-                    auto ind = static_cast<Exchange::IDeviceSettingsFPD::FPDIndicator>(i);
-                    LOGWARN("Initializing light %s", dsIndicatorToSvcName(ind).c_str());
-                    if (powerStatus)
-                        fpd->SetFPDBrightness(ind, static_cast<uint32_t>(globalLedBrightness), false);
-
-                    fpd->SetFPDState(ind, Exchange::IDeviceSettingsFPD::DS_FPD_STATE_OFF);
-                }
-            }
-            else
-            {
-                LOGWARN("Power LED Initializing is not set since we continue with bootloader patern");
-            }
-
-            if (powerStatus)
-                fpd->SetFPDState(Exchange::IDeviceSettingsFPD::DS_FPD_INDICATOR_POWER,
-                    Exchange::IDeviceSettingsFPD::DS_FPD_STATE_ON);
-
             fpd->Release();
         }
 
