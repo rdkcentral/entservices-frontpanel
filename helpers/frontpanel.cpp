@@ -253,11 +253,8 @@ namespace WPEFramework
             }
 #endif
 
-            uint32_t bright = 0;
-            if (fpd->GetFPDBrightness(Exchange::IDeviceSettingsFPD::DS_FPD_INDICATOR_POWER,
-                    bright, false) == Core::ERROR_NONE)
-                globalLedBrightness = static_cast<int>(bright);
-            LOGINFO("Power light brightness, %d, power status %d", globalLedBrightness, powerStatus);
+                globalLedBrightness = 100;
+               LOGINFO(" Hardcoded Power light brightness, %d, power status %d", globalLedBrightness, powerStatus);
 
             fpd->Release();
         }
