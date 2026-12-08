@@ -70,6 +70,7 @@ namespace WPEFramework
         static int m_maxNumberOfBlinkRepeats = 0;
         static int m_currentBlinkListIndex = 0;
         static PowerManagerInterfaceRef _powerManagerPlugin;
+        static bool skipGetBrightnessAtOnce = true;
 
         static Core::TimerType<BlinkInfo> blinkTimer(64 * 1024, "BlinkTimer");
 
@@ -342,6 +343,11 @@ namespace WPEFramework
 
         int CFrontPanel::getBrightness()
         {
+            if (skipGetBrightnessAtOnce)
+            {
+                skipGetBrightnessAtOnce = false;
+                return globalLedBrightness;
+            }
             auto* fpd = acquireFPD();
             if (fpd) {
                 uint32_t bright = 0;
