@@ -253,12 +253,17 @@ namespace WPEFramework
             }
 #endif
 
+            // Safe unconditionally: GetFPDBrightness() defers HAL init on the DeviceSettings
+            // side, independent of this build's DISABLE_FPD_BOOT_BLINK setting.
             uint32_t bright = 0;
             if (fpd->GetFPDBrightness(Exchange::IDeviceSettingsFPD::DS_FPD_INDICATOR_POWER,
                     bright, false) == Core::ERROR_NONE)
                 globalLedBrightness = static_cast<int>(bright);
             LOGINFO("Power light brightness, %d, power status %d", globalLedBrightness, powerStatus);
 
+#ifdef DISABLE_FPD_BOOT_BLINK
+            // Any FPD call here inits the HAL, breaking the boot-time blink pattern — only
+            // run this when blink protection is disabled.
             profileType = searchRdkProfile();
             if (TV != profileType)
             {
@@ -282,6 +287,7 @@ namespace WPEFramework
             if (powerStatus)
                 fpd->SetFPDState(Exchange::IDeviceSettingsFPD::DS_FPD_INDICATOR_POWER,
                     Exchange::IDeviceSettingsFPD::DS_FPD_STATE_ON);
+#endif
 
             fpd->Release();
         }

@@ -50,6 +50,13 @@ set_target_properties(${PLUGIN_IMPLEMENTATION} PROPERTIES
 target_compile_definitions(${MODULE_NAME} PRIVATE MODULE_NAME=Plugin_${PLUGIN_NAME})
 target_compile_definitions(${PLUGIN_IMPLEMENTATION} PRIVATE MODULE_NAME=Plugin_${PLUGIN_NAME})
 
+# Must match entservices-devicesettings' same-named option.
+option(DISABLE_FPD_BOOT_BLINK "Disable FPD boot-time blink protection (eager HAL init)" OFF)
+if(DISABLE_FPD_BOOT_BLINK)
+    target_compile_definitions(${MODULE_NAME} PRIVATE DISABLE_FPD_BOOT_BLINK)
+    target_compile_definitions(${PLUGIN_IMPLEMENTATION} PRIVATE DISABLE_FPD_BOOT_BLINK)
+endif()
+
 find_package(${NAMESPACE}Definitions REQUIRED)
 
 target_include_directories(${MODULE_NAME} PRIVATE ../helpers)
